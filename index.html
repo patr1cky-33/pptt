@@ -1,0 +1,941 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <title>Aldehyde(뷰티르알데하이드) 합성 실험 발표</title>
+  <style>
+    @page { size: 297mm 210mm; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { background-color: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      html { background-color: #1f1f1f; }
+    }
+    body {
+      padding: 24px 0;
+      margin: 0 auto;
+      max-width: 1160px !important;
+      border: none !important;
+      background: transparent !important;
+      font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', 'NanumGothic', sans-serif;
+      color: #0F172A;
+    }
+    .page {
+      width: 297mm;
+      height: 210mm;
+      margin: 0 auto 12px auto;
+      padding: 14mm 18mm 14mm 18mm;
+      background-color: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .page.bg-slate {
+      background-color: #F8FAFC;
+    }
+    @media screen and (max-width: 600px) {
+      body {
+        padding: 16px 0;
+      }
+      .page {
+        width: 100%;
+        margin: 0 auto 8px auto;
+        border: none;
+        padding: 12px 20px;
+      }
+    }
+    .page-content {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .page-content > * + * {
+      margin-top: 20px;
+    }
+    .page-content > :is(h1, h2, h3, h4) + * {
+      margin-top: 8px;
+    }
+    .page-footer {
+      flex-shrink: 0;
+      margin-top: auto;
+      padding-top: 4mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @media print {
+      *, *::before, *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body { padding: 0; background: none; }
+      .page {
+        margin: 0;
+        border: none;
+        break-after: page;
+        page-break-after: always;
+      }
+      .page:last-child { break-after: auto; page-break-after: auto; }
+    }
+    [contenteditable]:focus { outline: none; }
+
+    /* Slide Typography & Layout Utilities */
+    p, h1, h2, h3, ul, li { margin: 0; padding: 0; }
+    ul { list-style: none; }
+
+    .slide-kicker {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #0F766E;
+      margin-bottom: 4px;
+    }
+    .slide-title {
+      font-size: 26pt;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .slide-subtitle {
+      font-size: 14pt;
+      color: #475569;
+      margin-top: -8px;
+      margin-bottom: 20px;
+    }
+
+    /* Slide 1 & 12 Cover / Closing */
+    .cover-wrap {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 8mm;
+    }
+    .cover-title {
+      font-size: 40pt;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.18;
+      margin-top: 10px;
+    }
+    .cover-sub {
+      font-size: 17pt;
+      font-weight: 500;
+      color: #475569;
+      margin-top: 16px;
+    }
+    .accent-bar {
+      width: 24mm;
+      height: 1.5mm;
+      background-color: #0F766E;
+      margin-top: 24px;
+    }
+    .cover-meta {
+      font-size: 13pt;
+      color: #64748B;
+      margin-top: 24px;
+    }
+
+    .closing-wrap {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Cards & Rows */
+    .flex-row {
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .flex-row-center {
+      flex: 1 1 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .card {
+      flex: 1 1 0;
+      background-color: #FFFFFF;
+      border-radius: 10px;
+      padding: 24px;
+      border: 1px solid #E2E8F0;
+    }
+    .card-slate {
+      flex: 1 1 0;
+      background-color: #F8FAFC;
+      border-radius: 10px;
+      padding: 22px;
+      border: 1px solid #E2E8F0;
+    }
+    .icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16pt;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .badge-teal { background-color: #CCFBF1; color: #0F766E; }
+    .badge-amber { background-color: #FEF3C7; color: #D97706; }
+
+    .card h3 {
+      font-size: 17pt;
+      font-weight: 900;
+      color: #0F172A;
+      margin-bottom: 14px;
+    }
+    .card-slate h3 {
+      font-size: 15pt;
+      font-weight: 900;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bullet-list li {
+      font-size: 13.5pt;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    /* Bar Chart (Slide 3) */
+    .chart-wrap {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .bar-label {
+      width: 210px;
+      font-size: 14.5pt;
+      font-weight: 900;
+    }
+    .bar-track {
+      flex: 1 1 0;
+      background-color: #F1F5F9;
+      border-radius: 7px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .bar-fill {
+      height: 36px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 14px;
+      color: #FFFFFF;
+      font-size: 14pt;
+      font-weight: 900;
+    }
+    .bar-note {
+      width: 215px;
+      font-size: 12.5pt;
+    }
+    .note-box {
+      background-color: #F0FDFA;
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-top: 12px;
+      font-size: 13pt;
+      font-weight: 700;
+      color: #115E59;
+    }
+
+    /* Equation Box (Slide 4) */
+    .eq-box {
+      background-color: #FFFFFF;
+      border-radius: 8px;
+      padding: 14px 22px;
+      border: 1px solid #CBD5E1;
+      text-align: center;
+      font-size: 15.5pt;
+      font-weight: 900;
+      color: #0F172A;
+    }
+    .arrow-sep {
+      font-size: 20pt;
+      font-weight: 900;
+      color: #0F766E;
+      flex-shrink: 0;
+    }
+
+    /* Table (Slide 6) */
+    .table-wrap {
+      flex: 1 1 0;
+      display: flex;
+      align-items: center;
+    }
+    table.reagent-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+    }
+    table.reagent-table thead tr {
+      background-color: #0F766E;
+      color: #FFFFFF;
+    }
+    table.reagent-table th {
+      padding: 11px 12px;
+      font-size: 12pt;
+      font-weight: 700;
+      text-align: left;
+    }
+    table.reagent-table th.num, table.reagent-table td.num {
+      text-align: right;
+    }
+    table.reagent-table td {
+      padding: 10px 12px;
+      font-size: 11.5pt;
+      color: #334155;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    table.reagent-table tbody tr:nth-child(even) {
+      background-color: #F8FAFC;
+    }
+    table.reagent-table tbody tr.highlight-row {
+      background-color: #F0FDFA;
+    }
+
+    /* Step Rows (Slide 9, 10) */
+    .steps-col {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 14px;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background-color: #F8FAFC;
+      border-radius: 10px;
+      padding: 20px 22px;
+      border: 1px solid #E2E8F0;
+    }
+    .step-item.bg-white {
+      background-color: #FFFFFF;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #0F766E;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13pt;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .step-main {
+      width: 48%;
+      font-size: 14pt;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.4;
+    }
+    .step-note {
+      flex: 1 1 0;
+      font-size: 12.5pt;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    /* Compact Step Box (Slide 11) */
+    .compact-step {
+      background-color: #F8FAFC;
+      border-radius: 8px;
+      padding: 12px 16px;
+      border: 1px solid #E2E8F0;
+    }
+    .compact-step-title {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 3px;
+    }
+    .compact-step-note {
+      font-size: 11.5pt;
+      color: #64748B;
+    }
+
+    /* Apparatus Box (Slide 7) */
+    .apparatus-box {
+      width: 46%;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .apparatus-row {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 11.5pt;
+      color: #334155;
+    }
+    .apparatus-arrow {
+      text-align: center;
+      color: #0F766E;
+      font-weight: 900;
+      font-size: 12pt;
+    }
+  </style>
+<style data-bard-injected="true">
+@media screen {
+    html {
+        background-color: #ffffff;
+    }
+    body {
+        padding: 8px 0 24px 0;
+    }
+}
+@media screen and (prefers-color-scheme: dark) {
+    html {
+        background-color: #1f1f1f;
+    }
+}
+@media screen and (max-width: 600px) {
+    body {
+        padding: 4px 0 16px 0;
+        margin: 0 auto;
+    }
+}
+</style></head>
+<body>
+<div contenteditable="true">
+
+  <!-- Slide 1: 표지 (White Background) -->
+  <section class="page" id="slide1">
+    <div class="page-content">
+      <div class="cover-wrap">
+        <p class="slide-kicker" style="font-size:14pt;">유기화학실험 사전 발표</p>
+        <h1 class="cover-title">Aldehyde(뷰티르알데하이드) 합성</h1>
+        <p class="cover-sub">1-뷰탄올의 크롬산 산화 반응을 통한 알데하이드 합성 및 정제</p>
+        <div class="accent-bar"></div>
+        <p class="cover-meta">발표자: [이름]  |  조: [조]  |  실험일: 2026. 11. 27</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 2: 실험 목적 -->
+  <section class="page bg-slate" id="slide2">
+    <div class="page-content">
+      <p class="slide-kicker">01. 실험 목적</p>
+      <h2 class="slide-title">이론적 이해와 핵심 실험 기법 습득</h2>
+      <div class="flex-row-center">
+        <div class="card">
+          <div class="icon-badge badge-teal">01</div>
+          <h3>이론적 목적</h3>
+          <ul class="bullet-list">
+            <li>• <strong>산화 원리:</strong> 1차 알코올의 크롬산 산화 메커니즘 이해</li>
+            <li>• <strong>과산화 차단:</strong> 카복실산 생성 부반응 원인 파악</li>
+            <li>• <strong>반응 제어:</strong> 끓는점 차이를 이용한 실시간 증류 원리</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon-badge badge-amber">02</div>
+          <h3>실험 테크닉 목적</h3>
+          <ul class="bullet-list">
+            <li>• <strong>안전 조제:</strong> 얼음 중탕으로 발열성 크롬산 용액 제조</li>
+            <li>• <strong>속도 제어:</strong> 적가깔때기(Dropping funnel) 적가 기술</li>
+            <li>• <strong>정제 워크업:</strong> 중화·염석 층 분리, 건조 및 분별증류</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 3: 실험 원리 ① 끓는점 비교 차트 -->
+  <section class="page" id="slide3">
+    <div class="page-content">
+      <p class="slide-kicker">02. 실험 원리 ①</p>
+      <h2 class="slide-title">끓는점 차이를 이용한 과산화 방지 원리</h2>
+      <p class="slide-subtitle">수소결합이 없는 알데하이드는 끓는점이 낮아 생성 즉시 기화·증류되어 카복실산 산화를 차단</p>
+
+      <div class="chart-wrap">
+        <div class="bar-row">
+          <p class="bar-label" style="color:#0F766E;">뷰티르알데하이드 (생성물)</p>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:45%;background-color:#0F766E;">74.8 °C</div>
+          </div>
+          <p class="bar-note" style="color:#0F766E;font-weight:700;">수소결합 없음 → 즉시 기화</p>
+        </div>
+
+        <div class="bar-row">
+          <p class="bar-label" style="color:#334155;font-weight:700;">1-뷰탄올 (반응물)</p>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:72%;background-color:#64748B;">117.7 °C</div>
+          </div>
+          <p class="bar-note" style="color:#64748B;">분자 간 수소결합 → 플라스크 잔류</p>
+        </div>
+
+        <div class="bar-row">
+          <p class="bar-label" style="color:#D97706;font-weight:700;">뷰티르산 (과산화 부산물)</p>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:98%;background-color:#D97706;">163.5 °C</div>
+          </div>
+          <p class="bar-note" style="color:#B45309;">강한 이합체 수소결합 → 과산화</p>
+        </div>
+      </div>
+
+      <div class="note-box">
+        ※ 참고: 2차 알코올은 산화 후 케톤을 형성하며 α-수소가 없어 추가 산화되지 않음
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: 실험 원리 ② 크롬산 산화 메커니즘 -->
+  <section class="page bg-slate" id="slide4">
+    <div class="page-content">
+      <p class="slide-kicker">02. 실험 원리 ②</p>
+      <h2 class="slide-title">크롬산(H<sub>2</sub>CrO<sub>4</sub>) 산화 반응 메커니즘</h2>
+
+      <div class="eq-box">
+        3 CH<sub>3</sub>(CH<sub>2</sub>)<sub>3</sub>OH + 2 H<sub>2</sub>CrO<sub>4</sub> + 6 H<sup>+</sup>  ──▶  3 CH<sub>3</sub>(CH<sub>2</sub>)<sub>2</sub>CHO + 2 Cr<sup>3+</sup> + 8 H<sub>2</sub>O
+      </div>
+
+      <div class="flex-row-center" style="gap:14px;">
+        <div class="card">
+          <p style="font-size:12.5pt;font-weight:900;color:#0F766E;margin-bottom:8px;">STEP 1</p>
+          <h3 style="font-size:15.5pt;margin-bottom:10px;">크롬산 에스터 형성</h3>
+          <p style="font-size:13pt;color:#475569;">알코올 산소가 크롬산 공격</p>
+        </div>
+        <span class="arrow-sep">→</span>
+        <div class="card">
+          <p style="font-size:12.5pt;font-weight:900;color:#0F766E;margin-bottom:8px;">STEP 2 (속도결정)</p>
+          <h3 style="font-size:15.5pt;margin-bottom:10px;">E2 유사 제거 반응</h3>
+          <p style="font-size:13pt;color:#475569;">물 분자가 α-수소 제거 → C=O</p>
+        </div>
+        <span class="arrow-sep">→</span>
+        <div class="card">
+          <p style="font-size:12.5pt;font-weight:900;color:#D97706;margin-bottom:8px;">STEP 3</p>
+          <h3 style="font-size:15.5pt;margin-bottom:10px;">Cr<sup>3+</sup> 최종 환원</h3>
+          <p style="font-size:13pt;color:#475569;">주황색(Cr<sup>6+</sup>) → 청록색(Cr<sup>3+</sup>) 변색</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: 실험 원리 ③ 정제 기법 원리 -->
+  <section class="page" id="slide5">
+    <div class="page-content">
+      <p class="slide-kicker">02. 실험 원리 ③</p>
+      <h2 class="slide-title">생성물 정제 기법의 물리화학적 원리</h2>
+
+      <div class="flex-row-center" style="gap:16px;">
+        <div class="card-slate">
+          <div class="icon-badge badge-teal">1</div>
+          <h3>Na<sub>2</sub>CO<sub>3</sub> 중화</h3>
+          <p style="font-size:12.5pt;color:#475569;line-height:1.45;">산성 불순물을 수용성 염 전환</p>
+        </div>
+        <div class="card-slate">
+          <div class="icon-badge badge-teal">2</div>
+          <h3>NaCl 염석 효과</h3>
+          <p style="font-size:12.5pt;color:#475569;line-height:1.45;">수층 밀도 상승으로 층 분리 촉진</p>
+        </div>
+        <div class="card-slate">
+          <div class="icon-badge badge-teal">3</div>
+          <h3>무수 MgSO<sub>4</sub> 건조</h3>
+          <p style="font-size:12.5pt;color:#475569;line-height:1.45;">수화물 형성으로 잔류 수분 흡착</p>
+        </div>
+        <div class="card-slate">
+          <div class="icon-badge badge-amber">4</div>
+          <h3>분별증류 정제</h3>
+          <p style="font-size:12.5pt;color:#475569;line-height:1.45;">74~76 °C 순수 알데하이드 회수</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: 시약 조사 요약 -->
+  <section class="page bg-slate" id="slide6">
+    <div class="page-content">
+      <p class="slide-kicker">03. 시약 조사</p>
+      <h2 class="slide-title">주요 시약 물성 및 안전 수칙 요약</h2>
+
+      <div class="table-wrap">
+        <table class="reagent-table">
+          <thead>
+            <tr>
+              <th scope="col">시약명</th>
+              <th scope="col">화학식</th>
+              <th scope="col" class="num">MW (g/mol)</th>
+              <th scope="col" class="num">bp (°C)</th>
+              <th scope="col" class="num">밀도 (g/cm³)</th>
+              <th scope="col">핵심 주의사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700;color:#0F172A;">삼산화크로뮴</td>
+              <td>CrO<sub>3</sub></td>
+              <td class="num">99.99</td>
+              <td class="num">250 (분해)</td>
+              <td class="num">2.70</td>
+              <td style="color:#B91C1C;font-weight:700;">6가 크로뮴 발암성 · 중금속 폐기</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:#0F172A;">진한 황산</td>
+              <td>H<sub>2</sub>SO<sub>4</sub></td>
+              <td class="num">98.08</td>
+              <td class="num">337.0</td>
+              <td class="num">1.84</td>
+              <td style="color:#B91C1C;">강부식성 · 반드시 물에 산 첨가</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:#0F172A;">1-뷰탄올</td>
+              <td>C<sub>4</sub>H<sub>9</sub>OH</td>
+              <td class="num">74.12</td>
+              <td class="num">117.7</td>
+              <td class="num">0.810</td>
+              <td>인화성 액체 · 화기 엄금</td>
+            </tr>
+            <tr class="highlight-row">
+              <td style="font-weight:900;color:#0F766E;">뷰티르알데하이드</td>
+              <td style="color:#0F766E;">C<sub>3</sub>H<sub>7</sub>CHO</td>
+              <td class="num" style="color:#0F766E;">72.11</td>
+              <td class="num" style="font-weight:900;color:#0F766E;">74.8</td>
+              <td class="num" style="color:#0F766E;">0.802</td>
+              <td style="color:#0F766E;font-weight:700;">고인화성 · 휘발 손실 주의</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:#0F172A;">탄산나트륨</td>
+              <td>Na<sub>2</sub>CO<sub>3</sub></td>
+              <td class="num">105.99</td>
+              <td class="num">분해</td>
+              <td class="num">2.54</td>
+              <td>산 중화 시 CO<sub>2</sub> 가스 감압 필수</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:#0F172A;">NaCl / 무수 MgSO<sub>4</sub></td>
+              <td>NaCl / MgSO<sub>4</sub></td>
+              <td class="num">58.44 / 120.37</td>
+              <td class="num">1413 / -</td>
+              <td class="num">2.16 / 2.66</td>
+              <td>염석 및 수분 건조 · 흡습 주의</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: 실험 기구 -->
+  <section class="page" id="slide7">
+    <div class="page-content">
+      <p class="slide-kicker">04. 실험 기구</p>
+      <h2 class="slide-title">반응·증류 및 분리 정제 필수 기구</h2>
+
+      <div class="flex-row-center" style="gap:32px;">
+        <div style="width:54%;display:flex;flex-direction:column;gap:22px;">
+          <div>
+            <h3 style="font-size:15.5pt;font-weight:900;color:#0F766E;margin-bottom:10px;">산화제 제조 및 반응</h3>
+            <ul class="bullet-list">
+              <li>• 50 mL 비커, 얼음 중탕(Ice-bath)</li>
+              <li>• 둥근바닥 플라스크, 끓임쪽, 가열기(Hot plate)</li>
+              <li>• 적가깔때기(Dropping funnel), 온도계</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:15.5pt;font-weight:900;color:#0F766E;margin-bottom:10px;">분리 및 정제</h3>
+            <ul class="bullet-list">
+              <li>• 분별증류 장치 (리비히 냉각기, 어댑터)</li>
+              <li>• 분별깔때기 (Separatory funnel)</li>
+              <li>• 소형 깔때기 및 거름종이 (여과 손실 최소화)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="apparatus-box">
+          <p style="font-size:13pt;font-weight:900;color:#0F766E;margin-bottom:4px;">분별증류 장치 핵심 연결 순서</p>
+          <div class="apparatus-row"><strong>① 반응 플라스크 + 적가깔때기</strong><br>1-뷰탄올·물·끓임쪽 투입 및 크롬산 적가</div>
+          <div class="apparatus-arrow">↓</div>
+          <div class="apparatus-row"><strong>② 증류 헤드 + 온도계</strong><br>생성물 증기 온도(74~76 °C) 실시간 확인</div>
+          <div class="apparatus-arrow">↓</div>
+          <div class="apparatus-row"><strong>③ 리비히 냉각기 + 회수 플라스크</strong><br>냉각수 하단 입수→상단 배수 · 알데하이드 응축 회수</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: 실험 방법 준비 - 시약 몰수 계산 및 오기 검토 -->
+  <section class="page bg-slate" id="slide8">
+    <div class="page-content">
+      <p class="slide-kicker">05. 실험 방법 준비</p>
+      <h2 class="slide-title">시약 몰수 계산 및 1-뷰탄올 오기 검토</h2>
+
+      <div class="flex-row" style="margin-bottom:0;">
+        <div class="card" style="padding:16px 20px;">
+          <p style="font-size:12pt;font-weight:700;color:#0F766E;margin-bottom:4px;">삼산화크로뮴 (CrO<sub>3</sub>, MW 99.99)</p>
+          <p style="font-size:15pt;font-weight:900;color:#0F172A;">2.5 g ÷ 99.99 = 0.0250 mol (25.0 mmol)</p>
+        </div>
+        <div class="card" style="padding:16px 20px;">
+          <p style="font-size:12pt;font-weight:700;color:#0F766E;margin-bottom:4px;">진한 황산 (H<sub>2</sub>SO<sub>4</sub>, MW 98.08, d=1.84)</p>
+          <p style="font-size:15pt;font-weight:900;color:#0F172A;">1.85 mL (3.40 g) ÷ 98.08 = 0.0347 mol</p>
+        </div>
+      </div>
+
+      <p style="font-size:12.5pt;font-weight:700;color:#475569;margin-top:16px;margin-bottom:0;">
+        1-뷰탄올 (MW 74.12, d=0.810 g/mL) — 반응비 3:2 기준 이론 필요량: 0.0375 mol (3.43 mL)
+      </p>
+
+      <div class="flex-row-center" style="margin-top:12px;">
+        <div class="card" style="background-color:#FEF2F2;border-color:#FECACA;">
+          <p style="font-size:14pt;font-weight:900;color:#B91C1C;margin-bottom:10px;">① 2.3 mL 기준 계산 (오기)</p>
+          <p style="font-size:13.5pt;color:#1E293B;margin-bottom:6px;">질량: 2.3 mL × 0.810 = <strong>1.86 g</strong></p>
+          <p style="font-size:15pt;font-weight:900;color:#991B1B;margin-bottom:10px;">몰수: 1.86 ÷ 74.12 = 0.0251 mol</p>
+          <p style="font-size:12.5pt;color:#7F1D1D;">산화제 과량 잔류 → 카복실산 과산화 위험</p>
+        </div>
+
+        <div class="card" style="background-color:#F0FDFA;border-color:#99F6E4;">
+          <p style="font-size:14pt;font-weight:900;color:#0F766E;margin-bottom:10px;">② 3.35 g 기준 계산 (4.14 mL · 채택)</p>
+          <p style="font-size:13.5pt;color:#1E293B;margin-bottom:6px;">부피: 3.35 g ÷ 0.810 = <strong>4.14 mL</strong></p>
+          <p style="font-size:15pt;font-weight:900;color:#0F766E;margin-bottom:10px;">몰수: 3.35 ÷ 74.12 = 0.0452 mol</p>
+          <p style="font-size:12.5pt;color:#115E59;">알코올 과량 조건 → 산화제 완전 소모·과산화 방지</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: 실험 방법 ① 1단계 크롬산 용액 제조 -->
+  <section class="page" id="slide9">
+    <div class="page-content">
+      <p class="slide-kicker">05. 실험 방법 ①</p>
+      <h2 class="slide-title">1단계: 크롬산 산화제 용액 제조</h2>
+
+      <div class="steps-col">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <p class="step-main">50 mL 비커에 CrO<sub>3</sub> 2.5 g + 증류수 6.25 mL 용해</p>
+          <p class="step-note">[역할] 산화제 수용액 조제 · [주의] 6가 크로뮴 흄후드·장갑 필수</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <p class="step-main">얼음 6.25 g 투입 후 진한 H<sub>2</sub>SO<sub>4</sub> 1.85 mL 서서히 적가</p>
+          <p class="step-note">[이유] 강한 희석 발열 제어 · [주의] 교반하며 천천히 첨가</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <p class="step-main">제조된 크롬산 용액을 20 °C로 냉각 후 보관</p>
+          <p class="step-note">[이유] 적가 시 반응 온도 급상승 및 부반응 억제</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: 실험 방법 ② 2단계 산화 반응 및 실시간 증류 -->
+  <section class="page bg-slate" id="slide10">
+    <div class="page-content">
+      <p class="slide-kicker">05. 실험 방법 ②</p>
+      <h2 class="slide-title">2단계: 산화 반응 및 실시간 증류</h2>
+
+      <div class="steps-col">
+        <div class="step-item bg-white">
+          <div class="step-num">1</div>
+          <p class="step-main">플라스크에 1-뷰탄올 4.14 mL (3.35 g) + 물 2 mL + 끓임쪽 투입</p>
+          <p class="step-note">[역할] 끓임쪽으로 돌비 방지 · 냉각수 하단 입수→상단 배수</p>
+        </div>
+        <div class="step-item bg-white">
+          <div class="step-num">2</div>
+          <p class="step-main">증기가 온도계 도달 시 가열 중지 후 크롬산 15~20분 적가</p>
+          <p class="step-note">[이유] 반응열로 즉시 증류해 과산화 차단 · [주의] 급속 적가 시 넘침</p>
+        </div>
+        <div class="step-item bg-white">
+          <div class="step-num">3</div>
+          <p class="step-main">끓음 멈춤 확인 후 가열기로 약 5분간 추가 가열</p>
+          <p class="step-note">[역할] 잔여 알데하이드 회수 · [주의] 청록색 잔류액 중금속 폐액통</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: 실험 방법 ③ 정제, 층 분리 및 폐액 처리 -->
+  <section class="page" id="slide11">
+    <div class="page-content">
+      <p class="slide-kicker">05. 실험 방법 ③</p>
+      <h2 class="slide-title">3단계: 정제, 층 분리 및 폐액 처리</h2>
+
+      <div class="flex-row-center" style="gap:24px;">
+        <div style="width:62%;display:flex;flex-direction:column;gap:12px;">
+          <div class="compact-step">
+            <p class="compact-step-title">1. 증류액에 Na<sub>2</sub>CO<sub>3</sub> 소량 가하고 흔듦</p>
+            <p class="compact-step-note">[역할] 산 중화 · [주의] CO<sub>2</sub> 발생으로 수시로 콕 열어 감압</p>
+          </div>
+          <div class="compact-step">
+            <p class="compact-step-title">2. 물 1 mL당 NaCl 0.2 g 투입 후 유기층 분리</p>
+            <p class="compact-step-note">[역할] 염석 효과 · 하층(수층) 제거 후 상층(유기층) 회수</p>
+          </div>
+          <div class="compact-step">
+            <p class="compact-step-title">3. 무수 MgSO<sub>4</sub> 건조 후 소형 깔때기로 여과</p>
+            <p class="compact-step-note">[주의] 건조제 최소량 사용 · DCM 세척 금지 (순도 저하)</p>
+          </div>
+          <div class="compact-step">
+            <p class="compact-step-title">4. 최종 분별증류 (74~76 °C 구간 수득)</p>
+            <p class="compact-step-note">[주의] 고인화성 · 화기 엄금 및 회수 플라스크 얼음 냉각</p>
+          </div>
+        </div>
+
+        <div style="width:38%;display:flex;flex-direction:column;gap:14px;">
+          <div style="background-color:#F8FAFC;border-radius:10px;padding:16px;border:1px solid #E2E8F0;">
+            <p style="font-size:13pt;font-weight:900;color:#0F172A;margin-bottom:10px;">분별깔때기 층 분리</p>
+            <div style="background-color:#CCFBF1;border-radius:7px;padding:10px 14px;margin-bottom:8px;">
+              <p style="font-size:12.5pt;font-weight:900;color:#0F766E;">상층: 유기층 (d = 0.802)</p>
+              <p style="font-size:11pt;color:#115E59;margin-top:2px;">뷰티르알데하이드 (회수)</p>
+            </div>
+            <div style="background-color:#E2E8F0;border-radius:7px;padding:10px 14px;">
+              <p style="font-size:12.5pt;font-weight:900;color:#334155;">하층: 수용액층 (d &gt; 1.1)</p>
+              <p style="font-size:11pt;color:#475569;margin-top:2px;">물 + NaCl + 중화 염 (제거)</p>
+            </div>
+          </div>
+
+          <div style="background-color:#FEF2F2;border-radius:10px;padding:14px 16px;border:1px solid #FECACA;">
+            <p style="font-size:13pt;font-weight:900;color:#B91C1C;margin-bottom:6px;">폐액 분리 배출</p>
+            <p style="font-size:11pt;color:#7F1D1D;margin-bottom:3px;">• Cr<sup>3+</sup>/황산 잔류액 → <strong>중금속 폐액통</strong></p>
+            <p style="font-size:11pt;color:#7F1D1D;margin-bottom:3px;">• 하층 수층 → <strong>무기 염기성 폐액통</strong></p>
+            <p style="font-size:11pt;color:#7F1D1D;">• 유기 잔류물 → <strong>비할로젠 유기 폐액통</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 12: 마무리 / Q&A (White Background) -->
+  <section class="page" id="slide12">
+    <div class="page-content">
+      <div class="closing-wrap">
+        <div class="accent-bar" style="margin-top:0;margin-bottom:20px;"></div>
+        <h1 class="cover-title" style="margin-top:0;margin-bottom:14px;">감사합니다</h1>
+        <p class="cover-sub" style="margin-top:0;margin-bottom:28px;">질의응답 (Q&amp;A) 및 안전한 실험 진행 안내</p>
+        <p class="cover-meta" style="margin-top:0;">흄후드 가동 · 보안경 및 장갑 착용 · 중금속 폐액 분리 수거 준수</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script data-bard-injected="true" data-bard-page-paginator="true">'use strict';(function(){function E(a){return a.classList&&a.classList.contains("page")&&!(a.parentElement&&a.parentElement.closest(".page"))}function u(){return Array.from(r.querySelectorAll(".page")).filter(E)}function v(a){return a.querySelector(":scope > .page-content")}function t(a){return a.scrollHeight-a.clientHeight<=1}function F(a){return a&&a.children.length&&a.clientHeight?(a.lastElementChild.getBoundingClientRect().bottom-a.getBoundingClientRect().top)/a.clientHeight:0}function Q(a,b){var c=
+[[1E3,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]],d="";for(let [e,f]of c)for(;a>=e;)d+=f,a-=e;return b?d.toUpperCase():d}function R(a){var b=[];a=[...a];var c=0,d=0,e=[];for(var f of a)e.push(d),d+=f.length;for(e.push(d);c<a.length;)if(f=x.get(a[c])){d=c;for(var g=0;d<a.length&&x.get(a[d])&&x.get(a[d]).nu===f.nu;)g=g*10+x.get(a[d]).v,d++;b.push({start:e[c],end:e[d],value:g,kind:"dec",nu:f.nu});c=d}else if(!/[ivxlcdm]/i.test(a[c])||
+c!==0&&/\p{L}/u.test(a[c-1]))c++;else{for(g=c;g<a.length&&/[ivxlcdm]/i.test(a[g]);)g++;let h=a.slice(c,g).join("");if((g===a.length||!/\p{L}/u.test(a[g]))&&S.test(h)&&h.length>0){f=b;d=f.push;c=e[c];var k=e[g];let m={i:1,v:5,x:10,l:50,c:100,d:500,m:1E3},l=0,n=h.toLowerCase();for(let q=0;q<n.length;q++){let p=m[n[q]];l+=p<(m[n[q+1]]||0)?-p:p}d.call(f,{start:c,end:k,value:l,kind:"roman",upper:h===h.toUpperCase()})}c=g}return b}function z(a){return a.querySelector(":scope > .page-footer, :scope > footer")}
+function G(a){a=r.createTreeWalker(a,NodeFilter.SHOW_TEXT);for(var b=[],c="",d;d=a.nextNode();){let e=d.nodeValue,f=0;for(let g of R(e))c+=e.slice(f,g.start)+"#",f=g.end,b.push(Object.assign(g,{node:d}));c+=e.slice(f)}return{toks:b,skeleton:c.replace(/\s+/g," ").trim()}}function A(a,b,c){return b==="right"?a.length-1-c:c}function H(a,b){if(!b||b.node!==a.node)return null;var c=a.node.nodeValue;return a.start<b.start?c.slice(a.end,b.start):c.slice(b.end,a.start)}function I(a){return a!==null&&a.length<=
+12&&!/[\u2014\u2013\u2022|]|page|p\u00e1g|seite|sec|part/i.test(a)}function T(a){var b=[];a.forEach((f,g)=>{(f=z(f))&&b.push(Object.assign({pos:g},G(f)))});if(!b.length||b.some(f=>f.toks.length===0))return null;var c=Math.min(...b.map(f=>f.toks.length)),d=b.length===1?[1]:[1,-1];for(let f of["right","left"])for(let g=0;g<c;g++){let k=b.map(l=>l.toks[A(l.toks,f,g)]);if(!k.every(l=>l.kind===k[0].kind&&l.nu===k[0].nu))continue;let h=k.map((l,n)=>l.value-(b[n].pos+1));if(!h.every(l=>l===h[0]))continue;
+let m=h[0];if(b.length===1&&m!==0)continue;if(b.length===1){var e=A(b[0].toks,f,g);let l=b[0].toks[e-1],n=b[0].toks[e+1];if(l&&l.value===1&&(!n||n.value!==1)&&I(H(l,b[0].toks[e])))continue}c=0;e=null;for(let l of d){if(!b.every(q=>{var p=A(q.toks,f,g)+l;return(q=q.toks[p])&&q.value===a.length+m}))continue;let n=b.map(q=>{var p=A(q.toks,f,g);return H(q.toks[p],q.toks[p+l])});if(n.every(q=>q!==null&&q===n[0])&&I(n[0])){c=l;e=n[0];break}}return{align:f,r:g,totalRel:c,k:m,sep:e,kind:k[0].kind,nu:k[0].nu||
+null}}return null}function U(a){var b=u(),c=b.length+a.k,d=0;b.forEach((e,f)=>{if(e=z(e)){({toks:e}=G(e));var g=A(e,a.align,a.r);if(e[g]){f=[[e[g],f+1+a.k]];a.totalRel&&e[g+a.totalRel]&&f.push([e[g+a.totalRel],c]);f.sort((k,h)=>h[0].start-k[0].start);for(let [k,h]of f)f=k.node.nodeValue,e=f.slice(0,k.start),g=k.kind==="roman"?Q(h,k.upper):(new Intl.NumberFormat("en-u-nu-"+k.nu,{useGrouping:!1})).format(h),e=e+g+f.slice(k.end),e!==f&&(k.node.nodeValue=e,d++)}}});return d}function V(a){return a.tHead?
+a.tHead:(a=(a=a.tBodies[0])&&a.rows[0])&&Array.from(a.cells).every(b=>b.tagName==="TH")?a:null}function W(a){for(var b=0;b<8&&a;b++){if(a.tagName==="TABLE")return(b=a.tBodies[0])&&b.rows.length>1?{kind:"table",table:a,body:b}:null;if(a.children.length>1){b=a.firstElementChild.getBoundingClientRect();if(a.lastElementChild.getBoundingClientRect().top>=b.bottom-4)return{kind:"container",el:a};if(Array.from(a.children).some(c=>{if(c.children.length<=1)return!1;var d=c.firstElementChild.getBoundingClientRect();
+return c.lastElementChild.getBoundingClientRect().top>=d.bottom-4}))return{kind:"multicol",el:a};break}a=a.firstElementChild}return null}function B(a,b,c){for(var d=[];b&&b!==a;b=b.parentElement)d.unshift(b);if(!d.length)return{top:c,inner:c};b=a=null;for(let e of d)d=e.cloneNode(!1),d.removeAttribute("id"),a?b.appendChild(d):(a=d,c.insertBefore(d,c.firstChild)),b=d;return{top:a,inner:b}}function w(a){return a?X.test(a.tagName)?!0:a.children.length<=3&&a.querySelector("h1, h2, h3, h4, h5, h6")?a.getBoundingClientRect().height<=
+64:!1:!1}function Y(a,b,c,d){var e=0;for(let g=0;g<2E3&&!t(c)&&a.children.length>0;g++){let k=a.lastElementChild,h=a.children.length===1;var f;(f=h)||(f=c,f=(k.getBoundingClientRect().top-f.getBoundingClientRect().top)/f.clientHeight<.85);if(f){f=J(a,k,b,c);if(f.m){e+=f.m;if(d&&f.kind)for(let m of f.kind.split("+"))d.add(m);continue}if(h)break}b.insertBefore(k,b.firstChild);e++;for(d&&d.add("nested");a.children.length>1&&w(a.lastElementChild);)b.insertBefore(a.lastElementChild,b.firstChild),e++}return e}
+function J(a,b,c,d){d=d||a;var e=W(b);if(!e)return{m:0};if(e.kind==="table"){var f=V(e.table),g=f&&f.parentElement===e.body?2:1;let {top:n,inner:q}=B(a,e.table.parentElement,c);var k=e.table.cloneNode(!1);k.removeAttribute("id");e.table.tHead&&k.appendChild(e.table.tHead.cloneNode(!0));b=e.body.cloneNode(!1);var h=null;f&&f.parentElement===e.body&&(h=f.cloneNode(!0),b.appendChild(h));k.appendChild(b);for(f=0;!t(d)&&e.body.rows.length>g;)b.insertBefore(e.body.rows[e.body.rows.length-1],h?h.nextSibling:
+b.firstChild),f++;if(f&&(t(d)||a.children.length===1))return q.insertBefore(k,q.firstChild),{m:f,kind:"table-rows"};if(f)for(d=h?1:0;b.rows.length>d;)e.body.appendChild(b.rows[d]);n!==c&&n.remove();return{m:0}}if(e.kind==="multicol"){b=Array.from(e.el.children);let {top:n,inner:q}=B(a,e.el,c);e=b.map(p=>{p=p.cloneNode(!1);p.removeAttribute("id");q.appendChild(p);return p});g=0;a=a.children.length===1||Array.from(a.children).slice(0,-1).every(w);for(k=0;k<2E3&&!t(d);k++){h=-1;f=-Infinity;for(let p=
+0;p<b.length;p++){if(b[p].children.length<=(a?1:0))continue;let K=b[p].lastElementChild.getBoundingClientRect().bottom;K>f&&(f=K,h=p)}if(h<0)break;f=b[h];h=e[h];h.insertBefore(f.lastElementChild,h.firstChild);for(g++;f.children.length>0&&w(f.lastElementChild);)h.insertBefore(f.lastElementChild,h.firstChild),g++}k=b.some(p=>p.children.length>0);if(g&&k&&(t(d)||a))return{m:g,kind:"multicol"};if(g)for(d=0;d<b.length;d++)for(;e[d].firstElementChild;)b[d].appendChild(e[d].firstElementChild);n!==c&&n.remove();
+return{m:0}}var {top:m,inner:l}=B(a,e.el,c);g=new Set;b=Y(e.el,l,d,g);a=a.children.length===1||Array.from(a.children).slice(0,-1).every(w);if(b&&(t(d)||a))return e.el.tagName==="OL"&&(c=parseInt(e.el.getAttribute("start")||"1",10),l.setAttribute("start",String(c+e.el.children.length))),c=g.size?Array.from(g).join("+"):"nested",{m:b,kind:c};if(b)for(;l.firstElementChild;)e.el.appendChild(l.firstElementChild);m!==c&&m.remove();return{m:0}}function Z(a){var b=v(a),c=a.cloneNode(!1);c.removeAttribute("id");
+c.setAttribute("data-paginated","true");var d=b.cloneNode(!1);d.removeAttribute("id");c.appendChild(d);var e=z(a);e&&c.appendChild(e.cloneNode(!0));a.parentNode.insertBefore(c,a.nextSibling);a=0;e=new Set;for(let f=0;f<2E3&&!t(b)&&b.lastElementChild;f++){let g=b.lastElementChild,k=b.children.length===1||Array.from(b.children).slice(0,-1).every(w);if(k||(g.getBoundingClientRect().top-b.getBoundingClientRect().top)/b.clientHeight<.85){let h=J(b,g,d,b);if(h.m){a+=h.m;for(let m of h.kind.split("+"))e.add(m);
+continue}if(k)break}d.insertBefore(g,d.firstChild);a++;for(e.add("blocks");b.children.length>1&&w(b.lastElementChild);)d.insertBefore(b.lastElementChild,d.firstChild),a++}return a===0||d.childNodes.length===0?(c.remove(),{split:!1,kind:"unsplittable"}):{split:!0,kind:Array.from(e).join("+"),stillOverflowsPx:b.scrollHeight-b.clientHeight}}function L(a,b){var c=v(a);if(!c)return 0;for(var d=0;F(c)<.6;){let f=u()[b+1];var e=a;if(!(e&&f&&e.parentNode===f.parentNode&&e.getAttribute("class")===f.getAttribute("class")&&
+!!z(e)===!!z(f)&&v(e)&&v(f)))break;for(e=v(f);e.firstChild;)c.appendChild(e.firstChild);f.remove();d++}return d}function C(a){var b=v(a);if(!b||b.scrollHeight-b.clientHeight>165)return!1;var c=r.defaultView||window,d=c.getComputedStyle(a),e=a.style.paddingTop,f=a.style.paddingBottom,g=b.style.lineHeight,k=Array.from(b.children).slice(1),h=k.map(l=>l.style.marginTop);parseFloat(d.paddingTop)>46&&(a.style.paddingTop="12mm");parseFloat(d.paddingBottom)>31&&(a.style.paddingBottom="8mm");k.forEach(l=>
+{!w(l.previousElementSibling)&&parseFloat(c.getComputedStyle(l).marginTop)>10&&(l.style.marginTop="10px")});if(t(b))return!0;d=Array.from(b.querySelectorAll("th, td"));var m=d.map(l=>[l.style.paddingTop,l.style.paddingBottom]);b.style.lineHeight="1.32";d.forEach(l=>{var n=c.getComputedStyle(l);parseFloat(n.paddingTop)>4&&(l.style.paddingTop="4px");parseFloat(n.paddingBottom)>4&&(l.style.paddingBottom="4px")});if(t(b))return!0;b.style.lineHeight=g;d.forEach((l,n)=>{l.style.paddingTop=m[n][0];l.style.paddingBottom=
+m[n][1]});a.style.paddingTop=e;a.style.paddingBottom=f;k.forEach((l,n)=>{l.style.marginTop=h[n]});return!1}async function D(){r.fonts&&r.fonts.ready&&await r.fonts.ready;await Promise.all(Array.from(r.images).map(a=>a.complete?null:new Promise(b=>{a.onload=a.onerror=b})))}function aa(){var a=0;for(let b of Array.from(r.querySelectorAll(".page-content"))){let c=b.clientWidth;if(c)for(let d of Array.from(b.querySelectorAll("table"))){let e=!1,f=()=>d.getBoundingClientRect().width>c+1||d.scrollWidth>
+c+1,g=()=>{var k=Array.from(d.querySelectorAll("th"));return k.length<3||!k.some(h=>(r.defaultView||window).getComputedStyle(h).whiteSpace==="nowrap")?!1:Array.from(d.rows[0]?d.rows[0].cells:[]).some(h=>h.getBoundingClientRect().width<130&&h.innerText.trim().length>20)};if(f()||g())d.querySelectorAll("th").forEach(k=>{k.style.whiteSpace="normal"}),e=!0;f()&&(d.querySelectorAll("td").forEach(k=>{(r.defaultView||window).getComputedStyle(k).whiteSpace==="nowrap"&&k.innerText.trim().length>12&&(k.style.whiteSpace=
+"normal")}),e=!0);f()&&(d.style.width="100%",d.style.tableLayout="fixed",d.querySelectorAll("th, td").forEach(k=>{k.style.overflowWrap="break-word";k.style.wordBreak="break-word"}),e=!0);e&&a++}}return a}async function M(a){r=a||document;await D();a=aa();var b=u();a={pagesBefore:b.length,splits:[],merged:0,tablesFitted:a,unsplittable:0,scheme:null,footersRewritten:0};if(!b.length)return a;b=T(b);a.scheme=b;var c=0;for(let f=0;f<u().length&&c<60;f++){let g=u()[f],k=v(g);if(!k)continue;t(k)&&F(k)<.6&&
+(a.merged+=L(g,f));if(t(k))continue;if(f===u().length-1&&C(g)){a.squeezed=(a.squeezed||0)+1;continue}var d=Z(g);if(d.split){c++;a.splits.push({page:f+1,kind:d.kind});if(d=u()[f+1])a.merged+=L(d,f+1);!t(k)&&C(g)&&(a.squeezed=(a.squeezed||0)+1)}else C(g)?a.squeezed=(a.squeezed||0)+1:a.unsplittable++}var e=u();e.forEach((f,g)=>{g===e.length-1?(f.style.breakAfter="auto",f.style.pageBreakAfter="auto"):(f.style.removeProperty("break-after"),f.style.removeProperty("page-break-after"))});a.pagesAfter=e.length;
+(c||a.merged)&&b&&(a.footersRewritten=U(b));return a}function N(a){for(let b of Array.from(a||[])){if(b.type===CSSRule.MEDIA_RULE){a=b.media.mediaText;let c=a.split(",").map(d=>{d=d.trim();return/^(only\s+)?print\b/i.test(d)?d.replace(/^(only\s+)?print/i,"all"):/^(only\s+)?screen\b/i.test(d)||/^not\s+print\b/i.test(d)?"not all":d}).join(", ");c!==a&&(b.media.mediaText=c)}b.cssRules&&N(b.cssRules)}}function ba(a){for(let b of Array.from(a.styleSheets)){let c;try{c=b.cssRules}catch(d){continue}N(c)}}
+async function ca(a=300,b=2E3){r=document;await D();await new Promise(c=>{function d(){clearTimeout(e);clearTimeout(f);g.disconnect();c()}var e=setTimeout(d,a),f=setTimeout(d,b),g=new MutationObserver(()=>{clearTimeout(e);e=setTimeout(d,a)});g.observe(document.documentElement,{subtree:!0,attributes:!0,attributeFilter:["src","style"]})});await D()}function da(a){r=document;var b=u();if(!b.length)return!1;var c=b[0].parentNode;if(!b.every(f=>f.parentNode===c))return!1;a=Array.from(a.querySelectorAll(".page")).filter(E);
+if(!a.length)return!1;var d=b[b.length-1].nextSibling,e=document.createDocumentFragment();for(let f of a)e.appendChild(document.importNode(f,!0));b.forEach(f=>f.remove());c.insertBefore(e,d);return!0}function ea(a){var b=a.querySelector('style[data-bard-print-reset="true"]');b||(b=a.createElement("style"),b.setAttribute("data-bard-injected","true"),b.setAttribute("data-bard-print-reset","true"),b.textContent=":where(table) { font-size: inherit; line-height: inherit; font-weight: inherit; font-style: inherit; font-variant: inherit; } :where(.page) { width: 210mm; height: 297mm; } @media print { html, body { padding: 0 !important; margin: 0 !important; border: none !important; background: none !important; } .page { margin: 0 !important; border: none !important; break-after: page; page-break-after: always; } .page:last-of-type { break-after: auto !important; page-break-after: auto !important; } }",
+(a.head||a.documentElement).appendChild(b))}function O(a){var b=Array.from(a.querySelectorAll("style")).map(e=>e.textContent||"").join("\n").match(/@page\s*\{[^}]*\bsize\s*:\s*([^;!}]+)/i);if(b){var c=b[1].trim().replace(/\s+/g," "),d=b="";/^(?:a4\s+)?landscape$/i.test(c)?(b="297mm",d="210mm"):/^(?:a4\s+)?portrait$/i.test(c)||/^a4$/i.test(c)?(b="210mm",d="297mm"):/^letter\s+landscape$/i.test(c)?(b="11in",d="8.5in"):/^letter(?:\s+portrait)?$/i.test(c)?(b="8.5in",d="11in"):(c=c.split(" "),c.length===
+2&&/^[\d.]+(mm|cm|in|pt|px)$/i.test(c[0])&&/^[\d.]+(mm|cm|in|pt|px)$/i.test(c[1])&&(b=c[0],d=c[1]));b&&d&&(c=a.querySelector('style[data-bard-page-size-sync="true"]'),c||(c=a.createElement("style"),c.setAttribute("data-bard-injected","true"),c.setAttribute("data-bard-page-size-sync","true"),(a.head||a.documentElement).appendChild(c)),c.textContent=`.page { width: ${b} !important; height: ${d} !important; }`)}}async function fa(){ea(document);O(document);var a=document.createElement("iframe");a.setAttribute("aria-hidden",
+"true");a.setAttribute("tabindex","-1");a.style.cssText="position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;visibility:hidden;pointer-events:none;";document.body.appendChild(a);try{let b=null;try{b=a.contentDocument}catch(h){b=null}if(!b){let h=performance.now(),m=await M(document);m.ms=Math.round(performance.now()-h);m.measuredInFrame=!1;m.applied=!!(m.splits.length||m.merged||m.squeezed||m.tablesFitted);return m}let c=document.documentElement.cloneNode(!0);c.querySelectorAll("script").forEach(h=>
+h.remove());c.removeAttribute("data-bard-pagination-done");b.replaceChild(b.adoptNode(c),b.documentElement);let d=Array.from(b.querySelectorAll('link[rel="stylesheet"]'));await Promise.all(d.map(h=>h.sheet?Promise.resolve():new Promise(m=>{h.addEventListener("load",m,{once:!0});h.addEventListener("error",m,{once:!0});setTimeout(m,1500)})));ba(b);O(b);let e=b.querySelector(".page");if(e&&b.defaultView){let h=b.defaultView.getComputedStyle(e),m=Math.round(parseFloat(h.width))||794,l=Math.round(parseFloat(h.height))||
+1123;m>100&&l>100&&(a.style.width=m+"px",a.style.height=l+"px")}let f=performance.now(),g=await M(b);g.ms=Math.round(performance.now()-f);g.measuredInFrame=!0;(g.splits.length||g.merged||g.squeezed||g.tablesFitted)&&da(b)&&(g.applied=!0);r=document;let k=u();k.forEach((h,m)=>{m===k.length-1?(h.style.breakAfter="auto",h.style.pageBreakAfter="auto"):(h.style.removeProperty("break-after"),h.style.removeProperty("page-break-after"))});return g}finally{a.remove(),r=document}}async function P(){var a=document.documentElement;
+try{if(r=document,u().length){await ca();var b=await fa(),c={};for(let e of b.splits)for(let f of e.kind.split("+"))c[f]=(c[f]||0)+1;b.merged&&(c["underflow-merge"]=b.merged);var d={pagesBefore:b.pagesBefore,pagesAfter:b.pagesAfter===void 0?b.pagesBefore:b.pagesAfter,splits:b.splits.length,kinds:c,unsplittable:b.unsplittable,footerScheme:!!b.scheme,footersRewritten:b.footersRewritten,applied:!!b.applied,measuredInFrame:!!b.measuredInFrame,ms:b.ms};window.__bardPagePaginatorReport=d;console.info("[bard-page-paginator]",
+JSON.stringify(d));a.setAttribute("data-bard-pagination-done","1")}else a.setAttribute("data-bard-pagination-done","skipped")}catch(e){console.error("[bard-page-paginator] failed",e),a.setAttribute("data-bard-pagination-done","error")}}if(!window.__bardPagePaginatorStarted){window.__bardPagePaginatorStarted=!0;var r=document,X=/^H[1-6]$/,y="latn arab arabext beng deva fullwide gujr guru khmr knda laoo mlym mymr orya tamldec telu thai tibt hanidec".split(" "),x=new Map;for(let a of y){let b;try{b=
+new Intl.NumberFormat("en-u-nu-"+a,{useGrouping:!1})}catch(c){continue}for(y=0;y<=9;y++){let c=b.format(y);[...c].length!==1||x.has(c)||x.set(c,{nu:a,v:y})}}var S=/^(m{0,3})(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/i;document.readyState==="complete"?P():window.addEventListener("load",P,{once:!0})}})();
+</script><script data-bard-injected="true">
+(function() {
+  async function fetchFifeImageBlobUsingAlr(urlString) {
+    if (urlString.startsWith('blob:') || urlString.startsWith('data:')) {
+      throw new Error('Input URL is already a blob or data URL.');
+    }
+    var url = new URL(urlString, window.location.href);
+    url.searchParams.set('alr', 'yes');
+    for (var i = 0; i < 5; i++) {
+      var response = await fetch(url.toString(), {credentials: 'include'});
+      if (!response.ok) {
+        throw new Error('Fetch received not OK response: ' + response.status);
+      }
+      var contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.startsWith('text/plain')) {
+        var blob = await response.blob();
+        if (blob.size > 0 && blob.type.startsWith('image/')) {
+          return blob;
+        }
+        throw new Error('Fetched blob is not a valid image.');
+      }
+      url = new URL(await response.text());
+    }
+    throw new Error('Exceeded maximum number of redirects.');
+  }
+
+  async function updateImageSourcesUsingAlr() {
+    var imgs = Array.from(document.querySelectorAll('img'));
+    await Promise.all(imgs.map(async function(img) {
+      if (img.src && img.src.includes('googleusercontent')) {
+        try {
+          var blob = await fetchFifeImageBlobUsingAlr(img.src);
+          img.src = URL.createObjectURL(blob);
+        } catch (e) {}
+      }
+    }));
+
+    var elements = document.querySelectorAll('[style*="googleusercontent"]');
+    var urlRegex = /url\((['"]?)(https?:\/\/.*?googleusercontent.*?)\1\)/;
+    await Promise.all(Array.from(elements).map(async function(el) {
+      var bg = el.style.backgroundImage;
+      var match = bg ? bg.match(urlRegex) : null;
+      if (match && match[2]) {
+        try {
+          var blob = await fetchFifeImageBlobUsingAlr(match[2]);
+          var blobUrl = URL.createObjectURL(blob);
+          el.style.backgroundImage = bg.replace(match[2], blobUrl);
+        } catch (e) {}
+      }
+    }));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateImageSourcesUsingAlr);
+  } else {
+    updateImageSourcesUsingAlr();
+  }
+})();
+</script></body></html>
